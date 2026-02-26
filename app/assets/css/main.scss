@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "Public Sans", sans-serif;
+
+  --color-green-50: #effdf5;
+  --color-green-100: #d9fbe8;
+  --color-green-200: #b3f5d1;
+  --color-green-300: #75edae;
+  --color-green-400: #00dc82;
+  --color-green-500: #00c16a;
+  --color-green-600: #00a155;
+  --color-green-700: #007f45;
+  --color-green-800: #016538;
+  --color-green-900: #0a5331;
+  --color-green-950: #052e16;
+}
+html,
+#__nuxt,
+body,
+.layout_page {
+  height: 100%;
+}
+.layout_page {
+  display: flex;
+  flex-direction: column;
+}
+.main {
+  flex: 1;
+}
+/* header */
+.header {
+  position: sticky;
+  top: 0;
+  padding: 1rem 2.5rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  background: red;
+}
+
+.header_nav {
+  background: #f5f5f5;
+  display: flex;
+  gap: 2.5rem;
+  font-size: 14px;
+  padding: 0.5rem 2rem;
+  border-radius: 0.5rem;
+}
+
+.button_nav {
+  background-color: #f5f5f5;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  display: none;
+}
+.nav a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+}
+@media (max-width: 1200px) {
+  .header_nav {
+    display: none;
+  }
+  .empty_header_block {
+    display: none;
+  }
+  .button_nav {
+    display: inline-block;
+  }
+}
+/*header*/
+
+/*main*/
+.main_page {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+  padding: 1rem;
+}
+.main_page_title {
+  text-transform: uppercase;
+  font-size: 64px;
+  font-weight: 500;
+}
+.red_button {
+  background-color: red;
+  color: white;
+  padding: 0.5rem 1.5rem;
+}
+/*main*/
+/* footer */
+.footer {
+  background-color: black;
+  color: white;
+  padding: 5rem 2rem;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.footer-content {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1200px) {
+  .footer-content {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .footer-content {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+.footer_nav_block,
+.footer_nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.footer_nav_title {
+  color: #6f6f6f;
+}
+/*footer*/
+/*catalog*/
+
+.catalog_page_title {
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 2.5rem;
+  padding: 4rem 0;
+}
+
+.catalog_cards {
+  padding: 1rem 2rem;
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 1200px) {
+  .catalog_cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .catalog_cards {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 1rem;
+  }
+}
+.show_more_block {
+  display: flex;
+  padding: 5rem 0;
+  justify-content: center;
+}
+
+.btn_show_more {
+  border: 1px solid black;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.btn_show_more:hover {
+  background: black;
+  color: white;
+}
+
+.loading,
+.error,
+.empty,
+.loading-more {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+}
+
+.loading-more {
+  padding: 2rem 0;
+}
+
+.error {
+  color: red;
+}
+/*catalog*/
+
+/*card*/
+.card {
+  position: relative;
+}
+.icon_card_container {
+  position: absolute;
+  top: 0;
+  right: 5%;
+}
+.card_image {
+  width: 100%;
+  max-height: 18.375rem;
+  object-fit: cover;
+}
+.card_info_price {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+@media (max-width: 600px) {
+  .card_info_price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-bottom: 0.5rem;
+  }
+}
+.card_info_price_common {
+  color: #000;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+.card_info_price_discount {
+  background-color: #000;
+  color: #fff;
+  padding: 0 0.25rem;
+  height: fit-content;
+}
+.card_info_title {
+  padding: 0 0.5rem;
+  box-sizing: border-box;
+  color: #000;
+}
+@media (max-width: 600px) {
+  .card_info_title {
+    padding: 0;
+  }
+}
+/*card*/
